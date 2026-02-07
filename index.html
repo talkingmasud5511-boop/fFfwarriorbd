@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF WARRIOR BD - FULL APP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #ff0040; --accent: #00f2ff; --bg: #050507; --card: #121217; --yellow: #ffd700; --green: #25D366; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--bg); color: #fff; padding-bottom: 80px; }
+        .gaming-font { font-family: 'Rajdhani', sans-serif; text-transform: uppercase; }
+
+        /* Auth Screen Styling */
+        .auth-screen { height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('https://wallpaperaccess.com/full/1155015.jpg') center/cover; }
+        .auth-box { background: var(--card); padding: 30px; border-radius: 20px; border: 1px solid var(--primary); width: 100%; max-width: 400px; text-align: center; box-shadow: 0 0 20px rgba(255,0,64,0.3); }
+
+        .screen { display: none; padding: 15px; animation: fadeIn 0.3s ease; }
+        .active-screen { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Match Card Styling */
+        .match-card { background: var(--card); border-radius: 20px; margin-bottom: 25px; border: 1px solid #222; overflow: hidden; position: relative; }
+        .match-header { height: 125px; background: url('https://img.redbull.com/images/c_limit,w_1500,h_1000,f_auto,q_auto/redbullcom/2020/4/17/ixtqnt6t9h7m9w0m4o2v/free-fire') center/cover; }
+        .match-tag { position: absolute; top: 10px; left: 10px; background: var(--primary); padding: 4px 12px; border-radius: 6px; font-weight: bold; font-size: 11px; }
+        
+        .reg-tabs { display: flex; gap: 5px; margin-bottom: 15px; background: #000; padding: 5px; border-radius: 10px; }
+        .reg-tab { flex: 1; padding: 8px; text-align: center; font-size: 11px; font-weight: bold; cursor: pointer; border-radius: 8px; color: #888; transition: 0.3s; }
+        .reg-tab.active { background: var(--primary); color: white; }
+
+        .prize-list { background: #08080a; padding: 10px; border-radius: 12px; margin-bottom: 15px; border: 1px solid #1a1a1a; }
+        .prize-item { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 3px; }
+        .prize-item b { color: var(--accent); }
+
+        .input-box { background: #000; border: 1px solid #333; padding: 12px; width: 100%; border-radius: 10px; color: white; margin-bottom: 8px; outline: none; font-size: 13px; display: none; }
+        .show-input { display: block; }
+        .btn-main { width: 100%; padding: 14px; background: var(--primary); border: none; border-radius: 10px; color: white; font-weight: bold; cursor: pointer; text-transform: uppercase; margin-top: 5px; }
+
+        nav { position: fixed; bottom: 0; width: 100%; background: #0a0a0d; display: flex; justify-content: space-around; padding: 12px 0; border-top: 1px solid #222; z-index: 1000; }
+        .nav-item { text-align: center; color: #555; font-size: 10px; cursor: pointer; }
+        .nav-item i { font-size: 20px; display: block; margin-bottom: 4px; }
+        .nav-item.active { color: var(--primary); }
+
+        /* Status UI */
+        .status-header { text-align: center; padding: 20px; background: var(--card); border-radius: 20px; border: 1px solid #333; margin-bottom: 20px; }
+        .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .stat-item { background: var(--card); padding: 15px; border-radius: 15px; text-align: center; border: 1px solid #222; }
+    </style>
+</head>
+<body>
+
+    <div id="scr-signin" class="auth-screen active-screen">
+        <div class="auth-box">
+            <h2 class="gaming-font" style="color:var(--primary); margin-bottom:20px;">Login 🔑</h2>
+            <input type="email" class="input-box show-input" placeholder="Email">
+            <input type="password" class="input-box show-input" placeholder="Password">
+            <button class="btn-main" onclick="enterApp()">Login Now 🔓</button>
+            <p style="margin-top:15px; font-size:12px; color:#888;">No account? <span style="color:var(--primary)" onclick="toggleAuth('signup')">Sign Up</span></p>
+        </div>
+    </div>
+
+    <div id="scr-signup" class="auth-screen" style="display:none;">
+        <div class="auth-box">
+            <h2 class="gaming-font" style="color:var(--primary); margin-bottom:20px;">Create Account 📝</h2>
+            <input type="text" class="input-box show-input" placeholder="Full Name">
+            <input type="email" class="input-box show-input" placeholder="Email">
+            <input type="password" class="input-box show-input" placeholder="Password">
+            <button class="btn-main" onclick="enterApp()">Register ✅</button>
+            <p style="margin-top:15px; font-size:12px; color:#888;">Have account? <span style="color:var(--primary)" onclick="toggleAuth('signin')">Sign In</span></p>
+        </div>
+    </div>
+
+    <div id="main-app" style="display:none;">
+        <div style="padding:15px; display:flex; justify-content:space-between; align-items:center; background:var(--card); border-bottom:1px solid #222;">
+            <h2 class="gaming-font" style="color:var(--primary);">⚔️ FF WARRIOR BD</h2>
+            <div style="background:#000; padding:6px 12px; border-radius:20px; color:var(--accent); font-weight:bold; border:1px solid var(--accent);">৳ 0.00 💎</div>
+        </div>
+
+        <div id="scr-home" class="screen active-screen">
+            <div style="background: rgba(255,0,64,0.1); border: 1px solid var(--primary); padding: 12px; border-radius: 12px; margin-bottom: 20px; text-align: center;">
+                <h4 style="color:var(--yellow);">⚠️ DANGER : সতর্কবার্তা ⚠️</h4>
+                <a href="https://youtube.com/@tnmriyad?si=Ni2iAV5VPCUGyRYE" style="color:red; font-size:11px; font-weight:bold; text-decoration:none;">WATCH VIDEO OR NO PAYMENT 🔥</a>
+            </div>
+
+            <div class="match-card">
+                <div class="match-tag">SOLO • BERMUDA</div>
+                <div class="match-header"></div>
+                <div class="match-body">
+                    <h3 class="gaming-font">Solo Survival #01 🏆</h3>
+                    <div class="prize-list">
+                        <div class="prize-item"><span>1st: ৳ 50 | 2nd: ৳ 40 | 3rd: ৳ 30</span></div>
+                        <div class="prize-item"><span>4th: ৳ 20 | 5th: ৳ 10</span></div>
+                    </div>
+                    <p style="color:var(--accent); font-weight:bold; margin-bottom:10px;">Entry: ৳ 10 🪙</p>
+                    <input type="text" class="input-box show-input" placeholder="Your UID 👤">
+                    <button class="btn-main">Join Match</button>
+                </div>
+            </div>
+
+            <div class="match-card" id="m-duo1">
+                <div class="match-tag">DUO • BERMUDA #1</div>
+                <div class="match-header" style="filter:hue-rotate(50deg)"></div>
+                <div class="match-body">
+                    <h3 class="gaming-font">Duo Battle #D1 ⚔️</h3>
+                    <div class="prize-list">
+                        <div class="prize-item"><span>1st: ৳ 100 | 2nd: ৳ 80 | 3rd: ৳ 60</span></div>
+                        <div class="prize-item"><span>4th: ৳ 40 | 5th: ৳ 20</span></div>
+                    </div>
+                    <div class="reg-tabs">
+                        <div class="reg-tab active" onclick="setReg('m-duo1', 1, 20)">Solo</div>
+                        <div class="reg-tab" onclick="setReg('m-duo1', 2, 40)">Duo</div>
+                    </div>
+                    <p class="fee-text" style="color:var(--accent); font-weight:bold; margin-bottom:10px;">Total Fee: ৳ 20 🪙</p>
+                    <input type="text" class="input-box show-input p1" placeholder="P1 UID 👤">
+                    <input type="text" class="input-box p2" placeholder="P2 UID 👥">
+                    <button class="btn-main">Join Match</button>
+                </div>
+            </div>
+
+            <div class="match-card" id="m-duo2">
+                <div class="match-tag">DUO • BERMUDA #2</div>
+                <div class="match-header" style="filter:hue-rotate(100deg)"></div>
+                <div class="match-body">
+                    <h3 class="gaming-font">Duo Elite #D2 💎</h3>
+                    <div class="prize-list">
+                        <div class="prize-item"><span>1st: ৳ 200 | 2nd: ৳ 160 | 3rd: ৳ 120</span></div>
+                        <div class="prize-item"><span>4th: ৳ 80 | 5th: ৳ 40</span></div>
+                    </div>
+                    <div class="reg-tabs">
+                        <div class="reg-tab active" onclick="setReg('m-duo2', 1, 40)">Solo</div>
+                        <div class="reg-tab" onclick="setReg('m-duo2', 2, 80)">Duo</div>
+                    </div>
+                    <p class="fee-text" style="color:var(--accent); font-weight:bold; margin-bottom:10px;">Total Fee: ৳ 40 🪙</p>
+                    <input type="text" class="input-box show-input p1" placeholder="P1 UID 👤">
+                    <input type="text" class="input-box p2" placeholder="P2 UID 👥">
+                    <button class="btn-main">Join Match</button>
+                </div>
+            </div>
+
+            <div class="match-card" id="m-4v4">
+                <div class="match-tag">4vs4 • CLASH SQUAD</div>
+                <div class="match-header" style="filter:hue-rotate(200deg)"></div>
+                <div class="match-body">
+                    <h3 class="gaming-font">Squad vs Squad #CS 🔫</h3>
+                    <div class="prize-list">
+                        <div class="prize-item"><span>Total Prize: ৳ 340</span> <span>Per Person: ৳ 85</span></div>
+                    </div>
+                    <div class="reg-tabs">
+                        <div class="reg-tab active" onclick="setReg('m-4v4', 1, 50)">Solo</div>
+                        <div class="reg-tab" onclick="setReg('m-4v4', 2, 100)">Duo</div>
+                        <div class="reg-tab" onclick="setReg('m-4v4', 4, 200)">Squad</div>
+                    </div>
+                    <p class="fee-text" style="color:var(--accent); font-weight:bold; margin-bottom:10px;">Total Fee: ৳ 50 🪙</p>
+                    <input type="text" class="input-box show-input p1" placeholder="Player 1 UID">
+                    <input type="text" class="input-box p2" placeholder="Player 2 UID">
+                    <input type="text" class="input-box p3" placeholder="Player 3 UID">
+                    <input type="text" class="input-box p4" placeholder="Player 4 UID">
+                    <button class="btn-main">Register Team</button>
+                </div>
+            </div>
+
+            <div class="match-card" id="m-2v2">
+                <div class="match-tag">2vs2 • BATTLE</div>
+                <div class="match-header" style="filter:hue-rotate(280deg)"></div>
+                <div class="match-body">
+                    <h3 class="gaming-font">2vs2 Duo Power #2V2 🤝</h3>
+                    <div class="prize-list">
+                        <div class="prize-item"><span>Total Prize: ৳ 350</span> <span>Per Person: ৳ 175</span></div>
+                    </div>
+                    <div class="reg-tabs">
+                        <div class="reg-tab active" onclick="setReg('m-2v2', 1, 100)">Solo</div>
+                        <div class="reg-tab" onclick="setReg('m-2v2', 2, 200)">Duo</div>
+                    </div>
+                    <p class="fee-text" style="color:var(--accent); font-weight:bold; margin-bottom:10px;">Total Fee: ৳ 100 🪙</p>
+                    <input type="text" class="input-box show-input p1" placeholder="P1 UID">
+                    <input type="text" class="input-box p2" placeholder="P2 UID">
+                    <button class="btn-main">Join 2vs2</button>
+                </div>
+            </div>
+
+            <div class="match-card">
+                <div class="match-tag">1vs1 • LEGEND</div>
+                <div class="match-header" style="filter:grayscale(1)"></div>
+                <div class="match-body">
+                    <h3 class="gaming-font">1vs1 King Battle 👑</h3>
+                    <div class="prize-list"><div class="prize-item"><span>Winner Prize: ৳ 360</span></div></div>
+                    <p style="color:var(--accent); font-weight:bold; margin-bottom:10px;">Entry: ৳ 200 🪙</p>
+                    <input type="text" class="input-box show-input" placeholder="Your UID 👤">
+                    <button class="btn-main">Join 1vs1</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="scr-status" class="screen">
+            <div class="status-header">
+                <h2 class="gaming-font">My Status 📊</h2>
+                <div style="font-size:28px; color:var(--accent); margin:10px 0;">৳ 0.00</div>
+                <p style="font-size:12px; color:#888;">Player ID: Warrior_77</p>
+            </div>
+            <div class="stat-grid">
+                <div class="stat-item"><i class="fas fa-trophy" style="color:var(--yellow)"></i><h3>0</h3><p>Wins</p></div>
+                <div class="stat-item"><i class="fas fa-gamepad" style="color:var(--primary)"></i><h3>0</h3><p>Played</p></div>
+            </div>
+        </div>
+
+        <div id="scr-deposit" class="screen">
+            <h2 class="gaming-font">Deposit 💰</h2>
+            <div class="match-card" style="padding:15px; border:1px dashed var(--green);">
+                <p style="font-size:13px;">Send Money (Personal):</p>
+                <h3 style="color:var(--accent); margin:10px 0;">01910658737</h3>
+                <input type="number" class="input-box show-input" placeholder="Amount">
+                <input type="text" class="input-box show-input" placeholder="TrxID">
+                <button class="btn-main" style="background:var(--green)">Submit</button>
+            </div>
+        </div>
+
+        <div id="scr-withdraw" class="screen">
+            <h2 class="gaming-font">Withdraw 💸</h2>
+            <div class="match-card" style="padding:15px;">
+                <input type="number" class="input-box show-input" placeholder="Amount (50-3000)">
+                <input type="text" class="input-box show-input" placeholder="Number">
+                <input type="password" class="input-box show-input" placeholder="Password">
+                <button class="btn-main">Request</button>
+            </div>
+        </div>
+
+        <nav>
+            <div class="nav-item active" onclick="showTab('home', this)"><i class="fas fa-gamepad"></i>Play</div>
+            <div class="nav-item" onclick="showTab('status', this)"><i class="fas fa-user-chart"></i>Status</div>
+            <div class="nav-item" onclick="showTab('deposit', this)"><i class="fas fa-wallet"></i>Deposit</div>
+            <div class="nav-item" onclick="showTab('withdraw', this)"><i class="fas fa-money-bill"></i>Withdraw</div>
+        </nav>
+    </div>
+
+    <script>
+        function toggleAuth(id) {
+            document.getElementById('scr-signin').style.display = 'none';
+            document.getElementById('scr-signup').style.display = 'none';
+            document.getElementById('scr-' + id).style.display = 'flex';
+        }
+        function enterApp() {
+            document.getElementById('scr-signin').style.display = 'none';
+            document.getElementById('scr-signup').style.display = 'none';
+            document.getElementById('main-app').style.display = 'block';
+        }
+        function showTab(id, el) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active-screen'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById('scr-' + id).classList.add('active-screen');
+            el.classList.add('active');
+        }
+        function setReg(matchId, players, fee) {
+            const card = document.getElementById(matchId);
+            card.querySelectorAll('.reg-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            card.querySelector('.fee-text').innerText = "Total Fee: ৳ " + fee + " 🪙";
+            card.querySelectorAll('.input-box').forEach(i => i.classList.remove('show-input'));
+            if(players >= 1) card.querySelector('.p1').classList.add('show-input');
+            if(players >= 2) card.querySelector('.p2').classList.add('show-input');
+            if(players >= 3 && card.querySelector('.p3')) card.querySelector('.p3').classList.add('show-input');
+            if(players >= 4 && card.querySelector('.p4')) card.querySelector('.p4').classList.add('show-input');
+        }
+    </script>
+</body>
+</html>
